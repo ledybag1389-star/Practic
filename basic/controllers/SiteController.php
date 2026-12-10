@@ -30,12 +30,42 @@ class SiteController extends Controller
     }
 
     /**
-     * Displays about page.
+     * Displays home page.
      *
      * @return string
      */
     public function actionIndex(): string
     {
         return $this->render('index');
+    }
+
+    /**
+     * Displays order page.
+     *
+     * @return string
+     */
+    public function actionOrder(): string
+    {
+        return $this->render('order');
+    }
+
+    /**
+     * Displays Personal accaunt page.
+     *
+     * @return string
+     */
+    public function actionAccaunt(): string
+    {
+        return $this->render('accaunt');
+    }
+
+    /**
+     * Displays Login page.
+     *
+     * @return string
+     */
+    public function actionLogin(): string
+    {
+        return $this->render('login');
     }
 }

@@ -35,6 +35,7 @@ if (!empty($this->params['meta_keywords'])) {
         ],
     );
 }
+/*
 $this->registerLinkTag(
     [
         'rel' => 'icon',
@@ -42,3 +43,4 @@ $this->registerLinkTag(
         'href' => Yii::getAlias('@web/favicon.ico'),
     ],
 );
+*/
