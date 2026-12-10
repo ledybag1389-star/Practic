@@ -34,8 +34,8 @@ class SiteController extends Controller
      *
      * @return string
      */
-    public function actionAsa(): string
+    public function actionIndex(): string
     {
-        return $this->render('asa');
+        return $this->render('index');
     }
 }
