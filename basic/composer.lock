@@ -4,8 +4,153 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "64b2e902cd224897b193895242a3195e",
+    "content-hash": "c0e0e7ab96a52679d08c68db0f1e7d2a",
     "packages": [
+        {
+            "name": "andrewdanilov/yii2-admin-panel",
+            "version": "2.0.18",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/AndrewDanilov/yii2-admin-panel.git",
+                "reference": "07ce8daa14be784118e93b3ff7c42d7cf59ffc5a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/AndrewDanilov/yii2-admin-panel/zipball/07ce8daa14be784118e93b3ff7c42d7cf59ffc5a",
+                "reference": "07ce8daa14be784118e93b3ff7c42d7cf59ffc5a",
+                "shasum": ""
+            },
+            "require": {
+                "andrewdanilov/yii2-grid-tools": "~1.0.0",
+                "php": ">=7.4.0",
+                "yiisoft/yii2": "~2.0.0",
+                "yiisoft/yii2-bootstrap5": "~2.0.2"
+            },
+            "type": "yii2-extension",
+            "autoload": {
+                "psr-4": {
+                    "andrewdanilov\\adminpanel\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "AndrewDanilov",
+                    "email": "andrewdanilov@gmail.com"
+                }
+            ],
+            "description": "Simple Admin Panel",
+            "keywords": [
+                "Users",
+                "admin",
+                "extension",
+                "manager",
+                "panel",
+                "yii2"
+            ],
+            "support": {
+                "issues": "https://github.com/AndrewDanilov/yii2-admin-panel/issues",
+                "source": "https://github.com/AndrewDanilov/yii2-admin-panel/tree/2.0.18"
+            },
+            "time": "2024-06-20T09:29:11+00:00"
+        },
+        {
+            "name": "andrewdanilov/yii2-fontawesome",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/AndrewDanilov/yii2-fontawesome.git",
+                "reference": "9c9af733913a6c14786799c14bb3de7866c4bb14"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/AndrewDanilov/yii2-fontawesome/zipball/9c9af733913a6c14786799c14bb3de7866c4bb14",
+                "reference": "9c9af733913a6c14786799c14bb3de7866c4bb14",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=5.6.0",
+                "yiisoft/yii2": "^2.0.0"
+            },
+            "type": "yii2-extension",
+            "autoload": {
+                "psr-4": {
+                    "andrewdanilov\\fontawesome\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "AndrewDanilov",
+                    "email": "andrewdanilov@gmail.com"
+                }
+            ],
+            "description": "Fontawesome Asset Bundle",
+            "keywords": [
+                "FontAwesome",
+                "asset",
+                "extension",
+                "yii2"
+            ],
+            "support": {
+                "issues": "https://github.com/AndrewDanilov/yii2-fontawesome/issues",
+                "source": "https://github.com/AndrewDanilov/yii2-fontawesome/tree/1.0.0"
+            },
+            "time": "2021-05-11T16:30:32+00:00"
+        },
+        {
+            "name": "andrewdanilov/yii2-grid-tools",
+            "version": "1.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/AndrewDanilov/yii2-grid-tools.git",
+                "reference": "157a1b30677c72ce31c068cba1fd168329c73418"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/AndrewDanilov/yii2-grid-tools/zipball/157a1b30677c72ce31c068cba1fd168329c73418",
+                "reference": "157a1b30677c72ce31c068cba1fd168329c73418",
+                "shasum": ""
+            },
+            "require": {
+                "andrewdanilov/yii2-fontawesome": "~1.0.0",
+                "php": ">=5.6.0",
+                "yiisoft/yii2": "^2.0.0"
+            },
+            "type": "yii2-extension",
+            "autoload": {
+                "psr-4": {
+                    "andrewdanilov\\gridtools\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "AndrewDanilov",
+                    "email": "andrewdanilov@gmail.com"
+                }
+            ],
+            "description": "Tools for grids",
+            "keywords": [
+                "extension",
+                "grid",
+                "yii2"
+            ],
+            "support": {
+                "issues": "https://github.com/AndrewDanilov/yii2-grid-tools/issues",
+                "source": "https://github.com/AndrewDanilov/yii2-grid-tools/tree/1.0.3"
+            },
+            "time": "2021-05-11T16:37:38+00:00"
+        },
         {
             "name": "bower-asset/inputmask",
             "version": "5.0.10",
