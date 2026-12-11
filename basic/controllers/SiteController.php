@@ -29,6 +29,14 @@ class SiteController extends Controller
         parent::__construct($id, $module, $config);
     }
 
+    public function actionError(){
+        $error = Yii::$app->response->statusCode;
+        if ($error === 404){
+            $this->layout = 'error';
+            return $this->render('404');
+        };
+    }
+
     /**
      * Displays home page.
      *

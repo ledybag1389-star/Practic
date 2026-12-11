@@ -15,6 +15,7 @@ $this->render('_head');
 <!DOCTYPE html>
 <html lang="<?= Yii::$app->language ?>" class="h-100" data-bs-theme="light">
 <head>
+    <base href="/"/>
     <?php $this->head() ?>
     <title><?= Html::encode($this->title) ?></title>
 </head>
