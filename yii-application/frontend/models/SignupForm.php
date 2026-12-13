@@ -16,6 +16,8 @@ class SignupForm extends Model
 {
     public string $username = '';
     public string $email = '';
+    public string $full_name = '';
+    public string $phone ='';
     public string $password = '';
     /**
      * {@inheritdoc}
@@ -25,14 +27,14 @@ class SignupForm extends Model
         return [
             ['username', 'trim'],
             ['username', 'required'],
-            ['username', 'unique', 'targetClass' => User::class, 'message' => 'This username has already been taken.'],
-            ['username', 'string', 'min' => 2, 'max' => 255],
+            ['username', 'unique', 'targetClass' => User::class, 'message' => 'Данное имя пользователя уже занято.'],
+            ['username', 'string', 'min' => 6, 'max' => 255],
 
             ['email', 'trim'],
             ['email', 'required'],
             ['email', 'email'],
             ['email', 'string', 'max' => 255],
-            ['email', 'unique', 'targetClass' => User::class, 'message' => 'This email address has already been taken.'],
+            ['email', 'unique', 'targetClass' => User::class, 'message' => 'Пользователь с данным email уже есть.'],
 
             ['password', 'required'],
             ['password', 'string', 'min' => Yii::$app->params['user.passwordMinLength']],

@@ -304,7 +304,7 @@ class SiteController extends Controller
         ]);
     }
 
-    public function actionCrateAdmin()
+    public function actionCreateAdmin()
     {
         $user= new \common\models\User();
         $user-> username ='admin';
@@ -313,7 +313,7 @@ class SiteController extends Controller
         $user->setPassword('kira');
         $user->generateAuthKey();
         $user->save();
-        echo 'ok';
+        echo 'ok'; 
 
     }
 }

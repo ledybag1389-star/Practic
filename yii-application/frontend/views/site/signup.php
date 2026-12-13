@@ -9,9 +9,8 @@ declare(strict_types=1);
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 
-$this->title = 'Create a new account';
-$this->params['breadcrumbs'][] = $this->title;
-$this->params['meta_description'] = 'Create a new account to start building with Yii2.';
+$this->title = 'Создай новый аккаунт';
+$this->params['meta_description'] = 'Создай себе аккаунт чтобы заказать транспорт для вывоза крупногабаритного мусора.';
 $this->params['meta_keywords'] = 'yii, yii2, signup, register, create account';
 $htmlIcon = <<<HTML
 {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
@@ -20,48 +19,15 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
 ?>
 <div class="site-signup d-flex align-items-center justify-content-center py-5">
     <div class="card border-0 overflow-hidden login-split-card">
-        <div class="row g-0">
+        <div class="row g-0 align-items-center justify-content-center ">
 
-            <!-- Brand panel -->
-            <div class="col-md-5 d-none d-md-flex login-brand-panel text-white">
-                <div class="d-flex flex-column justify-content-between p-4 p-lg-5 w-100">
-                    <div>
-                        <?= Html::img(
-                            Yii::getAlias('@web/images/yii3_full_white_for_dark.svg'),
-                            [
-                                'alt' => 'Yii Framework',
-                                'class' => 'mb-4',
-                                'height' => 40,
-                            ],
-                        ) ?>
-                    </div>
-                    <div>
-                        <h2 class="fw-bold mb-3 login-brand-title">
-                            Create Your<br>Account
-                        </h2>
-                        <p class="opacity-75 mb-0 login-brand-text">
-                            Join us and start building amazing applications with Yii2.
-                        </p>
-                    </div>
-                </div>
-            </div>
 
             <!-- Form panel -->
             <div class="col-md-7">
-                <div class="p-4 p-lg-5">
+                <div class="p-4 p-lg-5 align-items-center justify-content-center">
                     <div class="text-center mb-4">
-                        <div class="d-md-none mb-3">
-                            <?= Html::img(
-                                Yii::getAlias('@web/images/yii3_full_black_for_light.svg'),
-                                [
-                                    'alt' => 'Yii Framework',
-                                    'class' => 'login-mobile-logo',
-                                    'height' => 36,
-                                ],
-                            ) ?>
-                        </div>
                         <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
-                        <p class="text-body-secondary small">Fill out the fields below to get started</p>
+                        <p class="text-body-secondary small">заказать транспортное средство может только зарегистрированный пользователь!</p>
                     </div>
 
                     <?php $form = ActiveForm::begin(['id' => 'form-signup']); ?>
@@ -73,9 +39,44 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                             'inputOptions' => [
                                 'autofocus' => true,
                                 'class' => 'form-control',
-                                'placeholder' => 'username',
+                                'placeholder' => 'Введите имя пользователя',
                             ],
-                        ])->textInput()->label('Your Username', $labelOptions) ?>
+                        ])->textInput()->label('Ваше имя пользователя', $labelOptions) ?>
+                    </div>
+
+                    <div class="mb-4">
+                        <?= $form->field($model, 'password', [
+                            'options' => ['class' => 'mb-0'],
+                            'template' => sprintf($htmlIcon, '&#128274;'),
+                            'inputOptions' => [
+                                'class' => 'form-control',
+                                'placeholder' => 'Введите пароль',
+                            ],
+                        ])->passwordInput()->label('Ваш пароль', $labelOptions) ?>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <?= $form->field($model, 'full_name', [
+                            'options' => ['class' => 'mb-0'],
+                            'template' => sprintf($htmlIcon, '&#128100;'),
+                            'inputOptions' => [
+                                'autofocus' => true,
+                                'class' => 'form-control',
+                                'placeholder' => 'Иванов Иван Иванович',
+                            ],
+                        ])->textInput()->label('ФИО', $labelOptions) ?>
+                    </div>
+
+                    <div class="mb-3">
+                        <?= $form->field($model, 'phone', [
+                            'options' => ['class' => 'mb-0'],
+                            'template' => sprintf($htmlIcon, '&#128100;'),
+                            'inputOptions' => [
+                                'autofocus' => true,
+                                'class' => 'form-control',
+                                'placeholder' => '8(XXX)XXX-XX-XX',
+                            ],
+                        ])->textInput()->label('Номер телефона', $labelOptions) ?>
                     </div>
 
                     <div class="mb-3">
@@ -86,26 +87,17 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 'class' => 'form-control',
                                 'placeholder' => 'email@example.com',
                             ],
-                        ])->textInput()->label('Your Email', $labelOptions) ?>
+                        ])->textInput()->label('Электронная почта', $labelOptions) ?>
                     </div>
 
-                    <div class="mb-4">
-                        <?= $form->field($model, 'password', [
-                            'options' => ['class' => 'mb-0'],
-                            'template' => sprintf($htmlIcon, '&#128274;'),
-                            'inputOptions' => [
-                                'class' => 'form-control',
-                                'placeholder' => 'Password',
-                            ],
-                        ])->passwordInput()->label('Your Password', $labelOptions) ?>
-                    </div>
+
 
                     <div class="d-grid">
                         <?= Html::submitButton(
-                            'Signup',
+                            'Зарегистрироваться',
                             [
                                 'class' => 'btn login-btn btn-lg rounded-3 text-white',
-                                'name' => 'signup-button',
+                                'name' => 'signup',
                             ],
                         ) ?>
                     </div>
@@ -113,7 +105,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <?php ActiveForm::end(); ?>
 
                     <div class="text-body-secondary text-center mt-3 small">
-                        Already have an account? <?= Html::a('Login', ['site/login']) ?>
+                        Учётная запись есть? <?= Html::a('Войти', ['site/login']) ?>
                     </div>
 
                 </div>
