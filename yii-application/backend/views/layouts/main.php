@@ -1,41 +1,69 @@
 <?php
 
-declare(strict_types=1);
-
-/** @var yii\web\View $this */
-/** @var string $content */
-
-use common\widgets\Alert;
-use yii\bootstrap5\Breadcrumbs;
 use yii\helpers\Html;
+use andrewdanilov\adminpanel\assets\AdminPanelAsset;
 
-$this->render('_head');
+/* @var $this \yii\web\View */
+/* @var $content string */
+
+AdminPanelAsset::register($this);
+
+if (isset(Yii::$app->params['siteName'])) {
+	$siteName = Yii::$app->params['siteName'];
+} else {
+	$siteName = 'AdminPanel';
+}
+if (isset(Yii::$app->user->identity['username'])) {
+	$userName = Yii::$app->user->identity['username'];
+} else {
+	$userName = 'Guest';
+}
+$directoryAsset = Yii::$app->assetManager->getPublishedUrl('@vendor/andrewdanilov/yii2-admin-panel/src');
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
-<html lang="<?= Yii::$app->language ?>" class="h-100" data-bs-theme="light">
+<html lang="<?= Yii::$app->language ?>">
 <head>
-    <?php $this->head() ?>
+    <meta charset="<?= Yii::$app->charset ?>"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <?= Html::csrfMetaTags() ?>
     <title><?= Html::encode($this->title) ?></title>
+    <?php $this->head() ?>
 </head>
-<body class="d-flex flex-column h-100">
+<body>
 <?php $this->beginBody() ?>
 
-<?= $this->render('_header') ?>
+<div class="page-wrapper">
 
-<main id="main" class="flex-grow-1" role="main">
-    <div class="container">
-        <?php if (!empty($this->params['breadcrumbs'])): ?>
-            <?= Breadcrumbs::widget(['links' => $this->params['breadcrumbs']]) ?>
-        <?php endif ?>
-        <?= Alert::widget() ?>
-        <?= $content ?>
-    </div>
-</main>
+	<?= $this->render(
+		'_blocks/left',
+		['directoryAsset' => $directoryAsset, 'siteName' => $siteName]
+	) ?>
 
-<?= $this->render('_footer') ?>
+	<div class="page-main">
+
+		<?= $this->render(
+			'_blocks/top',
+			['directoryAsset' => $directoryAsset, 'userName' => $userName]
+		) ?>
+
+		<?= $this->render(
+			'_blocks/content',
+			['directoryAsset' => $directoryAsset, 'content' => $content]
+		) ?>
+
+		<?= $this->render(
+			'_blocks/footer',
+			['directoryAsset' => $directoryAsset]
+		) ?>
+
+	</div>
+
+</div>
 
 <?php $this->endBody() ?>
 </body>
 </html>
-<?php $this->endPage();
+<?php $this->endPage() ?>
+

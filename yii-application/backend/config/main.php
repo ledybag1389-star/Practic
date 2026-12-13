@@ -20,9 +20,12 @@ return [
             'csrfParam' => '_csrf-backend',
         ],
         'user' => [
-            'identityClass' => \common\models\User::class,
-            'enableAutoLogin' => true,
-            'identityCookie' => ['name' => '_identity-backend', 'httpOnly' => true],
+            'class' => 'yii\web\User',
+			'identityClass' => 'andrewdanilov\adminpanel\models\User',
+			'accessChecker' => 'andrewdanilov\adminpanel\AccessChecker',
+			'enableAutoLogin' => true,
+			'identityCookie' => ['name' => '_identity-backend', 'httpOnly' => true],
+			'loginUrl' => ['user/login'],
         ],
         'session' => [
             // this is the name of the session cookie used for login on the backend
@@ -47,7 +50,13 @@ return [
             'rules' => [
             ],
         ],
-        
-    ],
+	],
+    'controllerMap' => [
+		'user' => [
+			'class' => 'andrewdanilov\adminpanel\controllers\UserController',
+			'viewPath' => '@backend/someotherlocation/views/user', // optional, custom UserController views location
+			'loginFormClass' => 'backend\models\LoginForm', // optional, default is 'andrewdanilov\adminpanel\models\LoginForm'
+		],
+	],
     'params' => $params,
 ];

@@ -303,4 +303,17 @@ class SiteController extends Controller
             'model' => $model,
         ]);
     }
+
+    public function actionCrateAdmin()
+    {
+        $user= new \common\models\User();
+        $user-> username ='admin';
+        $user-> email ='admin@example.com';
+        $user-> status = \common\models\User::STATUS_ACTIVE;
+        $user->setPassword('kira');
+        $user->generateAuthKey();
+        $user->save();
+        echo 'ok';
+
+    }
 }
