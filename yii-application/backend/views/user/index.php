@@ -1,8 +1,8 @@
 <?php
 
 /* @var $this \yii\web\View */
-/* @var $searchModel UserSearch */
-/* @var $dataProvider \yii\data\ActiveDataProvider */
+/**  @var $searchModel UserSearch */
+/**  @var $dataProvider \yii\data\ActiveDataProvider */
 
 use andrewdanilov\adminpanel\models\User;
 use andrewdanilov\adminpanel\models\UserSearch;
@@ -15,7 +15,7 @@ $this->title = 'Пользователи';
 ?>
 
     <div class="form-group">
-        <?= Html::a('Новый пользователь', ['update'], ['class' => 'btn btn-success']) ?>
+        <?= Html::a('Новый пользователь', ['update'], ['class' => 'btn btn-danger']) ?>
     </div>
 
 <?= GridView::widget([

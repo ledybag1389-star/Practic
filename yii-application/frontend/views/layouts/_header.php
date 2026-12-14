@@ -15,7 +15,13 @@ $items = [
     ],
     [
         'label' => 'Заказать машину',
-        'url' => ['/site/orders'],
+        'url' => ['/site/order'],
+        'visible'=> !Yii::$app->user->isGuest
+    ],
+    [
+        'label' => 'Личный кабинет',
+        'url' => ['/site/accaunt'],
+        'visible'=> !Yii::$app->user->isGuest
     ],
     [
         'label' => 'Зарегистрироваться',

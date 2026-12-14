@@ -1,7 +1,7 @@
 <?php
 
 /* @var $this \yii\web\View */
-/* @var $model User */
+/**  @var User $model  */
 
 use andrewdanilov\adminpanel\models\User;
 use yii\bootstrap5\ActiveForm;
@@ -26,6 +26,6 @@ if ($model->isNewRecord) {
 
 <?= $form->field($model, 'is_admin')->dropDownList(['Нет', 'Да']) ?>
 
-<?= Html::submitButton('Сохранить', ['class' => 'btn btn-success']) ?>
+<?= Html::submitButton('Сохранить', ['class' => 'btn btn-danger']) ?>
 
 <?php ActiveForm::end() ?>

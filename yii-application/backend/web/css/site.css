@@ -186,7 +186,7 @@ a.desc:after {
 }
 
 .login-btn {
-    background: linear-gradient(135deg, #40B3D8, #3a9cbd);
+    background: linear-gradient(135deg, #a706c7, #76058d);
     border: none;
     font-weight: 600;
     letter-spacing: .02em;
@@ -217,7 +217,34 @@ a.desc:after {
     background: linear-gradient(135deg, #83C933 0%, #3a9cbd 40%, #40B3D8 100%);
     position: relative;
 }
+.btn-purple {
+    color: #fff !important;
+    background-color: #6f42c1 !important;
+    border-color: #6f42c1 !important;
+}
 
+.btn-purple:hover,
+.btn-purple:focus,
+.btn-purple:active {
+    color: #fff !important;
+    background-color: #59359a !important;
+    border-color: #522d8d !important;
+}
+.btn-purple {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #6f42c1;
+  --bs-btn-border-color: #6f42c1;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #59359a;
+  --bs-btn-hover-border-color: #59359a;
+  --bs-btn-focus-shadow-rgb: 111, 66, 193;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #522d8d;
+  --bs-btn-active-border-color: #522d8d;
+  --bs-btn-disabled-color: #fff;
+  --bs-btn-disabled-bg: #6f42c1;
+  --bs-btn-disabled-border-color: #6f42c1;
+}
 .dashboard-banner::before {
     content: '';
     position: absolute;

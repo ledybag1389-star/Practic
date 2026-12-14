@@ -43,7 +43,7 @@ class LoginForm extends Model
 		if (!$this->hasErrors()) {
 			$user = $this->getUser();
 			if (!$user || !$user->validatePassword($this->password)) {
-				$this->addError($attribute, 'Incorrect username or password.');
+				$this->addError($attribute, 'Неверной имя пользователя или пароль.');
 			}
 		}
 	}
@@ -60,7 +60,7 @@ class LoginForm extends Model
             if ($user !== null && $user->status !== User::STATUS_ACTIVE) {
                 if ($user->status === User::STATUS_INACTIVE) {
                     // user has not yet been activated
-                    $this->addError($attribute, 'User account has not yet been activated.');
+                    $this->addError($attribute, 'Аккаунт пользователя неактивирован.');
                 } else {
                     // another status error
                     $this->addError($attribute, 'Аккаунт пользователя был удален или заблокирован.');
@@ -90,7 +90,7 @@ class LoginForm extends Model
 	{
 		if ($this->_user === null) {
 			$identityClass = Yii::$app->user->identityClass;
-			/* @var $identityClass IdentityInterface */
+			/**  @var IdentityInterface $identityClass  */
             $this->_user = $identityClass::findByUsernameOrEmail($this->username);
 		}
 

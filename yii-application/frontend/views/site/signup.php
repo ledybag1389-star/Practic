@@ -58,7 +58,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <div class="mb-3">
                         <?= $form->field($model, 'full_name', [
                             'options' => ['class' => 'mb-0'],
-                            'template' => sprintf($htmlIcon, '&#128100;'),
+                            'template' => sprintf($htmlIcon, '&#128196;'),
                             'inputOptions' => [
                                 'autofocus' => true,
                                 'class' => 'form-control',
@@ -70,13 +70,13 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <div class="mb-3">
                         <?= $form->field($model, 'phone', [
                             'options' => ['class' => 'mb-0'],
-                            'template' => sprintf($htmlIcon, '&#128100;'),
+                            'template' => sprintf($htmlIcon, '&#128222;'),
                             'inputOptions' => [
                                 'autofocus' => true,
                                 'class' => 'form-control',
                                 'placeholder' => '8(XXX)XXX-XX-XX',
                             ],
-                        ])->textInput()->label('Номер телефона', $labelOptions) ?>
+                        ])->widget(\yii\widgets\MaskedInput::class, ['mask' => '8(999)999-99-99',])?>
                     </div>
 
                     <div class="mb-3">
@@ -96,7 +96,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                         <?= Html::submitButton(
                             'Зарегистрироваться',
                             [
-                                'class' => 'btn login-btn btn-lg rounded-3 text-white',
+                                'class' => 'btn login-btn btn-purple rounded-3 text-white',
                                 'name' => 'signup',
                             ],
                         ) ?>

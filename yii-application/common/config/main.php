@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'language' => 'ru-RU',
     'bootstrap' => [
         \common\bootstrap\MailerBootstrap::class,
     ],

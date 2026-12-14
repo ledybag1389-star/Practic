@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use andrewdanilov\adminpanel\assets\AdminPanelAsset;
 
 /* @var $this \yii\web\View */
-/* @var $content string */
+/**  @var string $content  */
 
 AdminPanelAsset::register($this);
 

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace frontend\controllers;
 
 use common\models\LoginForm;
-use frontend\models\ContactForm;
+use frontend\models\OrderForm;
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResendVerificationEmailForm;
 use frontend\models\ResetPasswordForm;
@@ -44,7 +44,7 @@ class SiteController extends Controller
         return [
             'access' => [
                 'class' => AccessControl::class,
-                'only' => ['logout', 'signup'],
+                'only' => ['logout', 'signup', 'order'],
                 'rules' => [
                     [
                         'actions' => ['signup'],
@@ -56,6 +56,11 @@ class SiteController extends Controller
                         'allow' => true,
                         'roles' => ['@'],
                     ],
+                    [
+                        'actions' => ['order'],
+                        'allow' => true,
+                        'roles' => ['@']
+                    ]
                 ],
             ],
             'verbs' => [
@@ -129,45 +134,23 @@ class SiteController extends Controller
         return $this->goHome();
     }
 
-    /**
-     * Displays contact page.
-     *
-     * @return string|Response
-     */
-    public function actionContact(): string|Response
-    {
-        $model = new ContactForm();
-
-        if ($model->load(Yii::$app->request->post()) && $model->validate()) {
-            $sent = $model->sendEmail(
-                $this->mailer,
-                Yii::$app->params['adminEmail'],
-                Yii::$app->params['senderEmail'],
-                Yii::$app->params['senderName'],
-            );
-
-            if ($sent) {
-                Yii::$app->session->setFlash('success', 'Thank you for contacting us. We will respond to you as soon as possible.');
-            } else {
-                Yii::$app->session->setFlash('error', 'There was an error sending your message.');
-            }
-
-            return $this->refresh();
-        }
-
-        return $this->render('contact', [
-            'model' => $model,
-        ]);
-    }
 
     /**
      * Displays about page.
      *
      * @return string
      */
-    public function actionAbout(): string
+    public function actionOrder(): string
     {
-        return $this->render('about');
+        $model = new OrderForm();
+        return $this->render('order',['model'=> $model,]);
+    }
+    /** 
+     * @return string 
+     */
+    public function actionAccaunt(): string
+    {
+        return $this->render('accaunt');
     }
 
     /**
@@ -186,7 +169,7 @@ class SiteController extends Controller
         );
 
         if ($signed) {
-            Yii::$app->session->setFlash('success', 'Thank you for registration. Please check your inbox for verification email.');
+            Yii::$app->session->setFlash('success', 'Спасибо за регистрацию! Пожалуйста проверьте свою почту.');
             return $this->goHome();
         }
 
@@ -307,10 +290,10 @@ class SiteController extends Controller
     public function actionCreateAdmin()
     {
         $user= new \common\models\User();
-        $user-> username ='admin';
+        $user-> username ='Eco2026';
         $user-> email ='admin@example.com';
         $user-> status = \common\models\User::STATUS_ACTIVE;
-        $user->setPassword('kira');
+        $user->setPassword('Trash26');
         $user->generateAuthKey();
         $user->save();
         echo 'ok'; 
