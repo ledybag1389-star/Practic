@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace frontend\controllers;
 
 use common\models\LoginForm;
+use common\models\Order;
 use frontend\models\OrderForm;
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResendVerificationEmailForm;
@@ -21,6 +22,7 @@ use yii\web\BadRequestHttpException;
 use yii\web\Controller;
 use yii\web\ErrorAction;
 use yii\web\Response;
+use yii\data\ActiveDataProvider;
 
 /**
  * Site controller
@@ -140,19 +142,27 @@ class SiteController extends Controller
      *
      * @return string
      */
-    public function actionOrder(): string
+    public function actionOrder(): string|Response
     {
         $model = new OrderForm();
+        if ($model->load(Yii::$app->request->post()) && $model->save()) {
+        Yii::$app->session->setFlash('success', 'Заказ оформлен!');
+        return $this->redirect(['accaunt']);
+    }
         return $this->render('order',['model'=> $model,]);
+        
     }
-    /** 
-     * @return string 
-     */
-    public function actionAccaunt(): string
-    {
-        return $this->render('accaunt');
-    }
+    public function actionAccaunt()
+{
+    $dataProvider = new ActiveDataProvider([
+        'query' => Order::find()
+            ->where(['user_id' => Yii::$app->user->id])
+            ->orderBy(['created_at' => SORT_DESC]),
+        'pagination' => ['pageSize' => 10],
+    ]);
 
+    return $this->render('accaunt', ['dataProvider' => $dataProvider]);
+}
     /**
      * Signs user up.
      *
@@ -299,4 +309,5 @@ class SiteController extends Controller
         echo 'ok'; 
 
     }
+    
 }

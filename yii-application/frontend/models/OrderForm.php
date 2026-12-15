@@ -1,83 +1,58 @@
 <?php
-declare(strict_types=1);
 
 namespace frontend\models;
 
-use common\models\Order;
 use Yii;
 use yii\base\Model;
-use yii\mail\MailerInterface;
+use common\models\Order;
 
 class OrderForm extends Model
 {
- public string $username = '';
-    public string $email = '';
-    public string $full_name = '';
-    public string $phone ='';
-    public string $password = '';
-    /**
-     * {@inheritdoc}
-     */
-    public function rules(): array
+    public $waste_type;
+    public $container_volume;
+    public $address;
+    public $order_date;
+    public $order_time;
+
+    public function rules()
     {
         return [
-            ['username', 'trim'],
-            ['username', 'required'],
-            ['username', 'unique', 'targetClass' => Order::class, 'message' => 'Данное имя пользователя уже занято.'],
-            ['username', 'string', 'min' => 6, 'max' => 255],
-            ['username', 'match', 
-            'pattern' => '/^[а-яА-ЯёЁ0-9]+$/u', 
-            'message' => 'Имя пользователя должно содержать только русские буквы и цифры.'],
-
-            ['email', 'trim'],
-            ['email', 'required'],
-            ['email', 'email'],
-            ['email', 'string', 'max' => 255],
-            ['email', 'unique', 'targetClass' => Order::class, 'message' => 'Пользователь с данным email уже есть.'],
-
-            ['password', 'required'],
-            ['password', 'string', 'min' => Yii::$app->params['user.passwordMinLength']],
-
-            ['full_name', 'trim'],
-            ['full_name', 'required'],
-            ['full_name', 'string', 'max'=> 255],
-            
-
-            ['phone', 'trim'],
-            ['phone', 'required'],
-            ['phone', 'string'],
-            ['phone', 'match',
-            'pattern' => '/^8\(\d{3}\)\d{3}-\d{2}-\d{2}$/', 
-            'message' => 'Введите номер телефона в формате 8(XXX)XXX-XX-XX.']
+            [['waste_type', 'container_volume', 'address', 'order_date', 'order_time'], 'required'],
+            ['waste_type', 'in', 'range' => array_keys(Order::getWasteTypes())],
+            ['container_volume', 'in', 'range' => array_keys(Order::getContainerVolumes())],
+            ['address', 'string', 'max' => 255],
+            ['order_date', 'date', 'format' => 'php:Y-m-d'],
+            ['order_time', 'safe'],
         ];
     }
 
-    /**
-     * Signs user up.
-     *
-     * @param MailerInterface $mailer the mailer component.
-     * @param string $supportEmail the support email address.
-     * @param string $appName the application name.
-     *
-     * @return bool|null whether the creating new account was successful and email was sent.
-     */
-    public function signup(MailerInterface $mailer, string $supportEmail, string $appName): bool|null
+    public function attributeLabels()
+    {
+        return [
+            'waste_type' => 'Тип отходов',
+            'container_volume' => 'Объём контейнера',
+            'address' => 'Адрес',
+            'order_date' => 'Дата вывоза',
+            'order_time' => 'Время вывоза',
+        ];
+    }
+
+    public function save()
     {
         if (!$this->validate()) {
-            return null;
+            return false;
+            
         }
 
-        $user = new Order();
+        $order = new Order();
+        $order->user_id = Yii::$app->user->id;
+        $order->waste_type = $this->waste_type;
+        $order->container_volume = $this->container_volume;
+        $order->address = $this->address;
+        $order->order_date = $this->order_date;
+        $order->order_time = $this->order_time;
+        $order->status = Order::STATUS_NEW;
 
-        $user->username = $this->username;
-        $user->full_name= $this->full_name;
-        $user->phone=$this->phone;
-        $user->email = $this->email;
-
-        $user->setPassword($this->password);
-        $user->generateAuthKey();
-        $user->generateEmailVerificationToken();
-
-        return $user->save() && $this->sendEmail($mailer, $user, $supportEmail, $appName);
+        return $order->save();
     }
 }

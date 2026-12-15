@@ -9,6 +9,10 @@ use yii\db\Expression;
 
 class Order extends ActiveRecord
 {
+    const STATUS_NEW = 'new';
+    const STATUS_VEHICLE_ASSIGNED = 'vehicle_assigned';
+    const STATUS_WASTE_REMOVED = 'waste_removed';
+    const STATUS_CANCELLED = 'cancelled';
     public static function tableName()
     {
         return '{{%orders}}';
@@ -30,12 +34,13 @@ class Order extends ActiveRecord
             [['waste_type', 'container_volume', 'address', 'order_date', 'order_time'], 'required', 'message' => 'Заполните это поле.'],
             [['user_id'], 'integer'],
             [['waste_type', 'container_volume', 'status'], 'string'],
-            [['order_date', 'order_time', 'created_at', 'updated_at'], 'safe'],
+            [['order_time', 'created_at', 'updated_at'], 'safe'],
             [['address'], 'string', 'max' => 255],
-            ['status', 'default', 'value' => 'new'],
-            ['waste_type', 'in', 'range' => ['construction_debris', 'old_furniture', 'household_appliances', 'Branches_foliage']],
-            ['container_volume', 'in', 'range' => ['8m³', '20m³', '27m³']],
-            ['status', 'in', 'range' => ['new', 'vehicle_assigned', 'waste_removed', 'cancelled']],
+            ['status', 'default', 'value' => self::STATUS_NEW],
+            ['waste_type', 'in', 'range' => array_keys(self::getWasteTypes())],
+            ['container_volume', 'in', 'range' => array_keys(self::getContainerVolumes())],
+            ['status', 'in', 'range' => array_keys(self::getStatuses())],
+            ['order_date', 'date', 'format' => 'php:Y-m-d'],
             [['user_id'], 'exist', 'skipOnError' => true, 'targetClass' => User::class, 'targetAttribute' => ['user_id' => 'id']],
         ];
     }
@@ -74,9 +79,9 @@ class Order extends ActiveRecord
     public static function getContainerVolumes()
     {
         return [
-            '8m³' => '8 м³',
-            '20m³' => '20 м³',
-            '27m³' => '27 м³',
+            '8m³' => '8м³',
+            '20m³' => '20м³',
+            '27m³' => '27м³',
         ];
     }
 
@@ -88,5 +93,14 @@ class Order extends ActiveRecord
             'waste_removed' => 'Отходы вывезены',
             'cancelled' => 'Отменена',
         ];
+    }
+    public function getStatusLabel()
+    {
+        return self::getStatuses()[$this->status] ?? $this->status;
+    }
+
+    public function getWasteTypeLabel()
+    {
+        return self::getWasteTypes()[$this->waste_type] ?? $this->waste_type;
     }
 }
