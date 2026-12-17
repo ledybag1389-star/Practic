@@ -66,9 +66,11 @@ class SiteController extends Controller
                 ],
             ],
             'verbs' => [
+                
                 'class' => VerbFilter::class,
                 'actions' => [
                     'logout' => ['post'],
+                    'cancel-order'=>['post'],
                 ],
             ],
         ];
@@ -309,5 +311,24 @@ class SiteController extends Controller
         echo 'ok'; 
 
     }
+    public function actionCancelOrder(int $id): Response
+{
+    $order = Order::findOne(['id' => $id, 'user_id' => Yii::$app->user->id]);
+
+    if ($order === null) {
+        throw new \yii\web\NotFoundHttpException('Заказ не найден.');
+    }
+
+    if (!$order->canBeCancelled()) {
+        Yii::$app->session->setFlash('error', 'Отменить можно только новый заказ.');
+        return $this->redirect(['accaunt']);
+    }
+
+    $order->status = Order::STATUS_CANCELLED;
+    $order->save(false);
+
+    Yii::$app->session->setFlash('success', 'Заказ отменён.');
+    return $this->redirect(['accaunt']);
+}
     
 }

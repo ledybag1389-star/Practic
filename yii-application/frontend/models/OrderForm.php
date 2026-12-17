@@ -8,13 +8,13 @@ use common\models\Order;
 
 class OrderForm extends Model
 {
-    public $waste_type;
-    public $container_volume;
-    public $address;
-    public $order_date;
-    public $order_time;
+    public $waste_type = '';
+    public $container_volume = '';
+    public $address = '';
+    public $order_date = '';
+    public $order_time = '';
 
-    public function rules()
+    public function rules():array
     {
         return [
             [['waste_type', 'container_volume', 'address', 'order_date', 'order_time'], 'required'],
@@ -40,7 +40,7 @@ class OrderForm extends Model
     public function save()
     {
         if (!$this->validate()) {
-            return false;
+            return null;
             
         }
 

@@ -26,6 +26,8 @@ if ($model->isNewRecord) {
 
 <?= $form->field($model, 'is_admin')->dropDownList(['Нет', 'Да']) ?>
 
+<?= $form ->field($model, 'orderstatus')->dropDownList(User::getOrderStatus()) ?>
+
 <?= Html::submitButton('Сохранить', ['class' => 'btn btn-danger']) ?>
 
 <?php ActiveForm::end() ?>

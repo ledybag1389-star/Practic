@@ -1,8 +1,8 @@
 <?php
 
 /* @var $this \yii\web\View */
-/**  @var $searchModel UserSearch */
-/**  @var $dataProvider \yii\data\ActiveDataProvider */
+/**  @var UserSearch $searchModel  */
+/**  @var \yii\data\ActiveDataProvider $dataProvider  */
 
 use andrewdanilov\adminpanel\models\User;
 use andrewdanilov\adminpanel\models\UserSearch;
@@ -37,10 +37,18 @@ $this->title = 'Пользователи';
             'filter' => User::getStatuses(),
         ],
         'is_admin:boolean',
+        [
+            'attribute' => 'OrderStatus',
+            'value' => function(User $model) {
+                $orderstatus = User::getOrderStatus();
+                return $orderstatus[$model->orderstatus];
+            },
+            'fillter' => User::getOrderStatus()
+        ],
 
         [
             'class' => FontawesomeActionColumn::class,
             'template' => '{update}{delete}',
         ]
     ]
-]) ?>
+]) ?> 

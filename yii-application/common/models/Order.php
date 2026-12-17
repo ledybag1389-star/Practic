@@ -1,6 +1,6 @@
 <?php
 
-namespace common\models;
+namespace andrewdanilov\adminpanel\models;
 
 use Yii;
 use yii\db\ActiveRecord;
@@ -15,7 +15,7 @@ class Order extends ActiveRecord
     const STATUS_CANCELLED = 'cancelled';
     public static function tableName()
     {
-        return '{{%orders}}';
+        return '{{%order}}';
     }
 
     public function behaviors()
@@ -103,4 +103,8 @@ class Order extends ActiveRecord
     {
         return self::getWasteTypes()[$this->waste_type] ?? $this->waste_type;
     }
+    public function canBeCancelled(): bool
+{
+    return $this->status === self::STATUS_NEW;
+}
 }
