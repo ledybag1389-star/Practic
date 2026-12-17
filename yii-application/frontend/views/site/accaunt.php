@@ -17,7 +17,18 @@ $this->title = 'История заказов';
         'address',
         'order_date',
         'order_time',
-        ['attribute' => 'status', 'value' => fn($m) => $m->getStatusLabel()],
+        [
+    'attribute' => 'status',
+    'format' => 'raw',
+    'value' => function ($m) {
+        $text = Html::encode($m->getStatusLabel());
+        if ($m->status === \common\models\Order::STATUS_CANCELLED && $m->cancel_reason) {
+            $text .= '<br><small class="text-danger">Причина: '
+                . Html::encode($m->cancel_reason) . '</small>';
+        }
+        return $text;
+    },
+    ],
         'created_at',
         [
     'label' => 'Действия',

@@ -35,7 +35,7 @@ class Order extends ActiveRecord
             [['user_id'], 'integer'],
             [['waste_type', 'container_volume', 'status'], 'string'],
             [['order_time', 'created_at', 'updated_at'], 'safe'],
-            [['address'], 'string', 'max' => 255],
+            [['address', 'cancel_reason'], 'string', 'max' => 255],
             ['status', 'default', 'value' => self::STATUS_NEW],
             ['waste_type', 'in', 'range' => array_keys(self::getWasteTypes())],
             ['container_volume', 'in', 'range' => array_keys(self::getContainerVolumes())],
@@ -58,6 +58,7 @@ class Order extends ActiveRecord
             'status' => 'Статус',
             'created_at' => 'Дата создания',
             'updated_at' => 'Дата изменения',
+            'cancel_reason' => 'Причина отмены',
         ];
     }
 

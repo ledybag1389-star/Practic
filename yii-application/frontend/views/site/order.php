@@ -10,9 +10,9 @@ use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 use common\models\Order;
 
-$this->title = 'Создай новый аккаунт';
-$this->params['meta_description'] = 'Создай себе аккаунт чтобы заказать транспорт для вывоза крупногабаритного мусора.';
-$this->params['meta_keywords'] = 'yii, yii2, signup, register, create account';
+$this->title = 'Оформить заказ';
+$this->params['meta_description'] = 'Оформите свой заказ.';
+$this->params['meta_keywords'] = '';
 $htmlIcon = <<<HTML
 {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
 HTML;
@@ -28,7 +28,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                 <div class="p-4 p-lg-5 align-items-center justify-content-center">
                     <div class="text-center mb-4">
                         <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
-                        <p class="text-body-secondary small">заказать транспортное средство может только зарегистрированный пользователь!</p>
+                        <p class="text-body-secondary small">Оформите совй заказ</p>
                     </div>
 
                     <?php $form = ActiveForm::begin(['id' => 'form-signup']); ?>

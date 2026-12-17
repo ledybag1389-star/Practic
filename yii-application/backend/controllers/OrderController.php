@@ -75,26 +75,34 @@ class OrderController extends BackendController
      * Смена статуса заказа (POST).
      */
     public function actionChangeStatus(int $id): Response
-    {
-        $order = Order::findOne($id);
-        if ($order === null) {
-            throw new NotFoundHttpException('Заказ не найден.');
-        }
-
-        $status = Yii::$app->request->post('status');
-
-        if (is_string($status) && array_key_exists($status, Order::getStatuses())) {
-            $order->status = $status;
-
-            if ($order->save(false)) {
-                Yii::$app->session->setFlash('success', "Статус заказа №{$order->id} изменён.");
-            } else {
-                Yii::$app->session->setFlash('error', 'Не удалось сохранить статус.');
-            }
-        } else {
-            Yii::$app->session->setFlash('error', 'Неверный статус.');
-        }
-
-        return $this->redirect(Yii::$app->request->referrer ?: ['index']);
+{
+    $order = Order::findOne($id);
+    if ($order === null) {
+        throw new NotFoundHttpException('Заказ не найден.');
     }
+
+    $status = Yii::$app->request->post('status');
+    $reason = trim((string)Yii::$app->request->post('cancel_reason', ''));
+
+    if (is_string($status) && array_key_exists($status, Order::getStatuses())) {
+        if ($status === Order::STATUS_CANCELLED && $reason === '') {
+            Yii::$app->session->setFlash('error', 'Укажите причину отмены.');
+            return $this->redirect(Yii::$app->request->referrer ?: ['index']);
+        }
+
+        $order->status = $status;
+        // причина хранится только у отменённых заказов
+        $order->cancel_reason = $status === Order::STATUS_CANCELLED ? mb_substr($reason, 0, 255) : null;
+
+        if ($order->save(false)) {
+            Yii::$app->session->setFlash('success', "Статус заказа №{$order->id} изменён.");
+        } else {
+            Yii::$app->session->setFlash('error', 'Не удалось сохранить статус.');
+        }
+    } else {
+        Yii::$app->session->setFlash('error', 'Неверный статус.');
+    }
+
+    return $this->redirect(Yii::$app->request->referrer ?: ['index']);
 }
+}   // ← это закрывающая скобка класса OrderController

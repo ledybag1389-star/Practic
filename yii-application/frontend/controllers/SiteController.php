@@ -325,6 +325,7 @@ class SiteController extends Controller
     }
 
     $order->status = Order::STATUS_CANCELLED;
+    $order->cancel_reason = 'Отменено пользователем';
     $order->save(false);
 
     Yii::$app->session->setFlash('success', 'Заказ отменён.');

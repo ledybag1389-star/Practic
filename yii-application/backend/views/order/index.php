@@ -62,13 +62,26 @@ foreach (['success' => 'success', 'error' => 'danger'] as $key => $class) {
             'format' => 'raw',
             'headerOptions' => ['width' => 220],
             'value' => function (Order $m) {
+                $js = "if (this.value === 'cancelled') {"
+                    . "var r = prompt('Укажите причину отмены заказа:');"
+                    . "if (!r || !r.trim()) { this.value = this.dataset.old; return; }"
+                    . "this.form.cancel_reason.value = r.trim();"
+                    . "}"
+                    . "this.form.submit();";
+ 
                 return Html::beginForm(['order/change-status', 'id' => $m->id], 'post')
+                    . Html::hiddenInput('cancel_reason', '')
                     . Html::dropDownList('status', $m->status, Order::getStatuses(), [
                         'class' => 'form-select form-select-sm',
-                        'onchange' => 'this.form.submit()',
+                        'data-old' => $m->status,
+                        'onchange' => $js,
                     ])
                     . Html::endForm();
             },
+        ],
+        [
+            'attribute' => 'cancel_reason',
+            'value' => fn(Order $m) => $m->cancel_reason ?: '',
         ],
         'created_at',
     ],
