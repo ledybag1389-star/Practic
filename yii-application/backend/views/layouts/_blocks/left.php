@@ -3,7 +3,7 @@
 use andrewdanilov\adminpanel\widgets\Menu;
 
 /* @var $this \yii\web\View */
-/**  @var string $siteName  */
+/**  @var  string $siteName  */
 /* @var $directoryAsset false|string */
 
 ?>
@@ -15,6 +15,7 @@ use andrewdanilov\adminpanel\widgets\Menu;
 		[],
 		[],
 		['label' => 'System'],
-		['label' => 'Users', 'url' => ['/user/index'], 'icon' => 'users'],
+		['label' => 'Users', 'url' => ['/user/index']],
+		['label' => 'Orders', 'url' => ['/order/index']],
 	]]) ?>
 </div>

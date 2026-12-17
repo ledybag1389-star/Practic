@@ -38,13 +38,14 @@ $this->title = 'Пользователи';
         ],
         'is_admin:boolean',
         [
-            'attribute' => 'OrderStatus',
-            'value' => function(User $model) {
-                $orderstatus = User::getOrderStatus();
-                return $orderstatus[$model->orderstatus];
-            },
-            'fillter' => User::getOrderStatus()
+        'label' => 'Заказы',
+        'format' => 'raw',
+        'value' => function ($model) {
+            $count = \common\models\Order::find()->where(['user_id' => $model->id])->count();
+            return Html::a("Заказы ($count)", ['order/index', 'user_id' => $model->id]);
+        },
         ],
+        
 
         [
             'class' => FontawesomeActionColumn::class,

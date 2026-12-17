@@ -68,7 +68,6 @@ class SiteController extends BackendController
     {
         return $this->render('index');
     }
-
     /**
      * Login action.
      *
