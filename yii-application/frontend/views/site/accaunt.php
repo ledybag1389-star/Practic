@@ -27,7 +27,7 @@ $this->title = 'История заказов';
             return '';
         }
         return Html::a('Отменить', ['site/cancel-order', 'id' => $m->id], [
-            'class' => 'btn btn-sm btn-outline-danger',
+            'class' => 'btn login-btn',
             'data' => [
                 'method' => 'post',
                 'confirm' => 'Отменить этот заказ?',

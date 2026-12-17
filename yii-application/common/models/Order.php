@@ -1,6 +1,6 @@
 <?php
 
-namespace andrewdanilov\adminpanel\models;
+namespace common\models;
 
 use Yii;
 use yii\db\ActiveRecord;
