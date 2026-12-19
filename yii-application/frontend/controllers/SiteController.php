@@ -304,7 +304,10 @@ class SiteController extends Controller
         $user= new \common\models\User();
         $user-> username ='Eco2026';
         $user-> email ='admin@example.com';
+        $user->full_name = 'Администратор';
+        $user->phone ='8(000)000-00-00';
         $user-> status = \common\models\User::STATUS_ACTIVE;
+        $user->admin=1;
         $user->setPassword('Trash26');
         $user->generateAuthKey();
         $user->save();
